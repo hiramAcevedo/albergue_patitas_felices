@@ -4,20 +4,38 @@
  * Patitas Felices - Sistema de Gestión para Refugio Animal
  */
 
-// Configuración de la base de datos
-define('DB_HOST', 'localhost');
-define('DB_NAME', 'refugio_animal_db');
-define('DB_USER', 'root');
-define('DB_PASS', getenv('DB_PASS'));
+// Configuración de la base de datos (Railway o Local)
+// Si existe MYSQL_URL, parseamos la URL completa
+$mysql_url = getenv('MYSQL_URL');
+
+if ($mysql_url) {
+    // Parsear la URL de MySQL de Railway
+    // Formato: mysql://usuario:contraseña@host:puerto/database
+    $db_parts = parse_url($mysql_url);
+    
+    define('DB_HOST', $db_parts['host'] ?? 'localhost');
+    define('DB_PORT', $db_parts['port'] ?? '3306');
+    define('DB_USER', $db_parts['user'] ?? 'root');
+    define('DB_PASS', $db_parts['pass'] ?? '');
+    define('DB_NAME', ltrim($db_parts['path'] ?? '/refugio_animal_db', '/'));
+} else {
+    // Usar variables individuales o valores por defecto (desarrollo local)
+    define('DB_HOST', getenv('MYSQLHOST') ?: 'localhost');
+    define('DB_PORT', getenv('MYSQLPORT') ?: '3306');
+    define('DB_NAME', getenv('MYSQLDATABASE') ?: 'refugio_animal_db');
+    define('DB_USER', getenv('MYSQLUSER') ?: 'root');
+    define('DB_PASS', getenv('MYSQLPASSWORD') ?: '');
+}
+
 define('DB_CHARSET', 'utf8mb4');
 
 // Configuración de seguridad
-define('JWT_SECRET', 'patitas_felices_secret_key_2024_muy_segura');
+define('JWT_SECRET', getenv('JWT_SECRET') ?: 'patitas_felices_secret_key_2024_muy_segura');
 define('TOKEN_EXPIRY', 3600); // 1 hora en segundos
 
 // Configuración de la aplicación
 define('APP_NAME', 'Patitas Felices');
-define('APP_URL', 'http://localhost/refugio');
+define('APP_URL', getenv('RAILWAY_PUBLIC_DOMAIN') ? 'https://' . getenv('RAILWAY_PUBLIC_DOMAIN') : 'http://localhost/refugio');
 
 // Headers CORS para desarrollo
 header('Access-Control-Allow-Origin: *');
@@ -36,7 +54,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'OPTIONS') {
  */
 function getDBConnection() {
     try {
-        $dsn = "mysql:host=" . DB_HOST . ";dbname=" . DB_NAME . ";charset=" . DB_CHARSET;
+        $dsn = "mysql:host=" . DB_HOST . ";port=" . DB_PORT . ";dbname=" . DB_NAME . ";charset=" . DB_CHARSET;
         $options = [
             PDO::ATTR_ERRMODE => PDO::ERRMODE_EXCEPTION,
             PDO::ATTR_DEFAULT_FETCH_MODE => PDO::FETCH_ASSOC,
