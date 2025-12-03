@@ -1,0 +1,338 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Patitas Felices - Refugio de animales. Adopta, no compres. Encuentra tu compañero ideal.">
+    <title>Patitas Felices | Refugio de Animales</title>
+    
+    <!-- Favicon -->
+    <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🐾</text></svg>">
+    
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    
+    <!-- CSS -->
+    <link rel="stylesheet" href="css/styles.css">
+</head>
+<body>
+    <!-- Patitas flotantes decorativas -->
+    <div class="floating-paw">🐾</div>
+    <div class="floating-paw">🐾</div>
+    <div class="floating-paw">🐾</div>
+    <div class="floating-paw">🐾</div>
+    <div class="floating-paw">🐾</div>
+
+    <!-- Navegación -->
+    <nav class="navbar" id="navbar">
+        <div class="navbar-container">
+            <a href="index.html" class="navbar-brand">
+                <div class="navbar-logo">🐾</div>
+                <span class="navbar-title">Patitas Felices</span>
+            </a>
+            
+            <div class="navbar-menu" id="navbarMenu">
+                <a href="index.html" class="navbar-link active">Inicio</a>
+                <a href="nosotros.html" class="navbar-link">Nosotros</a>
+                <a href="contacto.html" class="navbar-link">Contacto</a>
+                <a href="galeria.html" class="navbar-link navbar-cta">Adoptar</a>
+            </div>
+            
+            <div class="navbar-toggle" id="navbarToggle">
+                <span></span>
+                <span></span>
+                <span></span>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Hero Section -->
+    <section class="hero" id="hero">
+        <div class="container hero-container">
+            <div class="hero-content">
+                <div class="hero-badge">
+                    <span class="hero-badge-icon">❤️</span>
+                    <span>Adopta, no compres</span>
+                </div>
+                
+                <h1 class="hero-title">
+                    Encuentra a tu <span>compañero</span> ideal
+                </h1>
+                
+                <p class="hero-description">
+                    En Patitas Felices rescatamos, rehabilitamos y buscamos hogares amorosos 
+                    para animales abandonados. Cada adopción es una segunda oportunidad.
+                </p>
+                
+                <div class="hero-buttons">
+                    <a href="galeria.html" class="btn btn-primary btn-lg">
+                        <span>🐕</span> Ver animales
+                    </a>
+                    <a href="contacto.html" class="btn btn-outline btn-lg">
+                        <span>📋</span> Reportar animal
+                    </a>
+                </div>
+                
+                <div class="hero-stats" id="heroStats">
+                    <div class="hero-stat">
+                        <div class="hero-stat-number" id="statDisponibles">--</div>
+                        <div class="hero-stat-label">Disponibles</div>
+                    </div>
+                    <div class="hero-stat">
+                        <div class="hero-stat-number" id="statAdoptados">--</div>
+                        <div class="hero-stat-label">Adoptados</div>
+                    </div>
+                    <div class="hero-stat">
+                        <div class="hero-stat-number" id="statEnProceso">--</div>
+                        <div class="hero-stat-label">En proceso</div>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="hero-image">
+                <div class="hero-image-decoration top"></div>
+                <div class="hero-image-decoration bottom"></div>
+                <div class="hero-image-wrapper">
+                    <img src="https://images.unsplash.com/photo-1587300003388-59208cc962cb?w=600&h=500&fit=crop" 
+                         alt="Perro feliz esperando adopción" 
+                         loading="eager">
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Animales Destacados -->
+    <section class="section" id="destacados">
+        <div class="container">
+            <div class="section-header">
+                <span class="section-subtitle">
+                    <span>🌟</span> Esperando un hogar
+                </span>
+                <h2 class="section-title">Animales Destacados</h2>
+                <p class="section-description">
+                    Estos amiguitos llegaron recientemente y están listos para encontrar 
+                    una familia que los ame incondicionalmente.
+                </p>
+            </div>
+            
+            <div class="animals-grid" id="animalesDestacados">
+                <!-- Cards se cargan dinámicamente -->
+                <div class="loader">
+                    <div class="spinner"></div>
+                    <p class="loader-text">Cargando animales...</p>
+                </div>
+            </div>
+            
+            <div class="text-center mt-4">
+                <a href="galeria.html" class="btn btn-primary btn-lg">
+                    Ver todos los animales
+                    <span>→</span>
+                </a>
+            </div>
+        </div>
+    </section>
+
+    <!-- Estadísticas -->
+    <section class="stats-section section">
+        <div class="container">
+            <div class="stats-grid">
+                <div class="stat-item">
+                    <div class="stat-icon">🏠</div>
+                    <div class="stat-number" id="totalAdoptados">0</div>
+                    <div class="stat-label">Hogares encontrados</div>
+                </div>
+                <div class="stat-item">
+                    <div class="stat-icon">🐾</div>
+                    <div class="stat-number" id="totalRescatados">0</div>
+                    <div class="stat-label">Animales rescatados</div>
+                </div>
+                <div class="stat-item">
+                    <div class="stat-icon">💚</div>
+                    <div class="stat-number" id="totalDisponibles">0</div>
+                    <div class="stat-label">Listos para adopción</div>
+                </div>
+                <div class="stat-item">
+                    <div class="stat-icon">⭐</div>
+                    <div class="stat-number">5</div>
+                    <div class="stat-label">Años de servicio</div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Cómo ayudar -->
+    <section class="section bg-white">
+        <div class="container">
+            <div class="section-header">
+                <span class="section-subtitle">
+                    <span>🤝</span> Únete a nosotros
+                </span>
+                <h2 class="section-title">¿Cómo puedes ayudar?</h2>
+                <p class="section-description">
+                    Hay muchas formas de hacer la diferencia en la vida de estos pequeños.
+                </p>
+            </div>
+            
+            <div class="animals-grid">
+                <div class="animal-card" style="cursor: default;">
+                    <div class="animal-card-image" style="height: 180px; background: linear-gradient(135deg, #FF6B35, #E55A2B); display: flex; align-items: center; justify-content: center;">
+                        <span style="font-size: 4rem;">🏠</span>
+                    </div>
+                    <div class="animal-card-content">
+                        <h4 class="animal-card-name">Adopta</h4>
+                        <p class="animal-card-personality">
+                            Dale un hogar a uno de nuestros rescatados. El proceso es sencillo 
+                            y te acompañamos en cada paso.
+                        </p>
+                        <a href="galeria.html" class="btn btn-primary btn-sm w-100">Ver animales</a>
+                    </div>
+                </div>
+                
+                <div class="animal-card" style="cursor: default;">
+                    <div class="animal-card-image" style="height: 180px; background: linear-gradient(135deg, #4ECDC4, #3DBDB5); display: flex; align-items: center; justify-content: center;">
+                        <span style="font-size: 4rem;">📢</span>
+                    </div>
+                    <div class="animal-card-content">
+                        <h4 class="animal-card-name">Reporta</h4>
+                        <p class="animal-card-personality">
+                            Si ves un animal en situación de calle o peligro, repórtalo 
+                            y nuestro equipo acudirá a rescatarlo.
+                        </p>
+                        <a href="contacto.html" class="btn btn-secondary btn-sm w-100">Reportar ahora</a>
+                    </div>
+                </div>
+                
+                <div class="animal-card" style="cursor: default;">
+                    <div class="animal-card-image" style="height: 180px; background: linear-gradient(135deg, #FFE66D, #F5D654); display: flex; align-items: center; justify-content: center;">
+                        <span style="font-size: 4rem;">📣</span>
+                    </div>
+                    <div class="animal-card-content">
+                        <h4 class="animal-card-name">Comparte</h4>
+                        <p class="animal-card-personality">
+                            Difunde nuestro trabajo en redes sociales. Cada compartir 
+                            puede significar un hogar para alguno de ellos.
+                        </p>
+                        <button class="btn btn-white btn-sm w-100" onclick="shareWebsite()">Compartir</button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- CTA Section -->
+    <section class="cta-section section">
+        <div class="container">
+            <div class="cta-content">
+                <h2 class="cta-title">¿Listo para cambiar una vida?</h2>
+                <p class="cta-description">
+                    Cada animal merece amor y un hogar. Tu decisión de adoptar 
+                    no solo cambia su vida, también transforma la tuya.
+                </p>
+                <div class="hero-buttons" style="justify-content: center;">
+                    <a href="galeria.html" class="btn btn-white btn-lg">
+                        <span>🐾</span> Conocer animales
+                    </a>
+                    <a href="contacto.html" class="btn btn-outline btn-lg" style="border-color: white; color: white;">
+                        <span>💬</span> Contáctanos
+                    </a>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="container">
+            <div class="footer-grid">
+                <div class="footer-about">
+                    <div class="footer-brand">
+                        <div class="footer-logo">🐾</div>
+                        <span class="footer-title">Patitas Felices</span>
+                    </div>
+                    <p class="footer-description">
+                        Somos un refugio dedicado a rescatar, rehabilitar y encontrar 
+                        hogares amorosos para animales abandonados desde 2019.
+                    </p>
+                    <div class="footer-social">
+                        <a href="#" title="Facebook">📘</a>
+                        <a href="#" title="Instagram">📷</a>
+                        <a href="#" title="Twitter">🐦</a>
+                        <a href="#" title="YouTube">🎬</a>
+                    </div>
+                </div>
+                
+                <div class="footer-links-section">
+                    <h4 class="footer-heading">Enlaces</h4>
+                    <div class="footer-links">
+                        <a href="index.html">Inicio</a>
+                        <a href="galeria.html">Adoptar</a>
+                        <a href="nosotros.html">Quiénes somos</a>
+                        <a href="contacto.html">Contacto</a>
+                    </div>
+                </div>
+                
+                <div class="footer-links-section">
+                    <h4 class="footer-heading">Recursos</h4>
+                    <div class="footer-links">
+                        <a href="#">Proceso de adopción</a>
+                        <a href="#">Preguntas frecuentes</a>
+                        <a href="#">Cuidados básicos</a>
+                        <a href="#">Blog</a>
+                    </div>
+                </div>
+                
+                <div class="footer-contact">
+                    <h4 class="footer-heading">Contacto</h4>
+                    <div class="footer-contact-item">
+                        <span>📍</span>
+                        <span>Av. Reforma 123, Col. Centro<br>Ciudad de México, CP 06000</span>
+                    </div>
+                    <div class="footer-contact-item">
+                        <span>📞</span>
+                        <span>+52 55 1234 5678</span>
+                    </div>
+                    <div class="footer-contact-item">
+                        <span>✉️</span>
+                        <span>info@patitasfelices.org</span>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="footer-bottom">
+                <p class="footer-copyright">
+                    © 2024 Patitas Felices. Todos los derechos reservados.
+                </p>
+                <div class="footer-legal">
+                    <a href="#">Política de privacidad</a>
+                    <a href="#">Términos de uso</a>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Modal de detalle de animal -->
+    <div class="modal-overlay" id="animalModal">
+        <div class="modal">
+            <div class="modal-header">
+                <h3 class="modal-title" id="modalAnimalNombre">Nombre del animal</h3>
+                <button class="modal-close" onclick="closeAnimalModal()">&times;</button>
+            </div>
+            <div class="modal-body" id="modalAnimalBody">
+                <!-- Contenido dinámico -->
+            </div>
+            <div class="modal-footer">
+                <button class="btn btn-outline" onclick="closeAnimalModal()">Cerrar</button>
+                <a href="contacto.html" class="btn btn-primary" id="modalAdoptarBtn">
+                    <span>❤️</span> Quiero adoptarlo
+                </a>
+            </div>
+        </div>
+    </div>
+
+    <!-- Scripts -->
+    <script src="https://code.jquery.com/jquery-3.7.1.min.js"></script>
+    <script src="js/main.js"></script>
+</body>
+</html>
+

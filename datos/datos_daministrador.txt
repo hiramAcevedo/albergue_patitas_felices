@@ -1,0 +1,1 @@
+(1, 'admin', 'refugio2024', 'Administrador', 'admin@patitasfelices.org', 1, NULL, '2025-11-29 09:43:42');
