@@ -1,16 +1,16 @@
 <?php
 /**
- * Configuración de la base de datos y constantes del sistema
- * Patitas Felices - Sistema de Gestión para Refugio Animal
+ * Configuracion de la base de datos y constantes del sistema
+ * Patitas Felices - Sistema de Gestion para Refugio Animal
  */
 
-// Configuración de la base de datos (Railway o Local)
+// Configuracion de la base de datos (Railway o Local)
 // Si existe MYSQL_URL, parseamos la URL completa
 $mysql_url = getenv('MYSQL_URL');
 
 if ($mysql_url) {
     // Parsear la URL de MySQL de Railway
-    // Formato: mysql://usuario:contraseña@host:puerto/database
+    // Formato: mysql://usuario:password@host:puerto/database
     $db_parts = parse_url($mysql_url);
     
     define('DB_HOST', $db_parts['host'] ?? 'localhost');
@@ -29,11 +29,11 @@ if ($mysql_url) {
 
 define('DB_CHARSET', 'utf8mb4');
 
-// Configuración de seguridad
+// Configuracion de seguridad
 define('JWT_SECRET', getenv('JWT_SECRET') ?: 'patitas_felices_secret_key_2024_muy_segura');
 define('TOKEN_EXPIRY', 3600); // 1 hora en segundos
 
-// Configuración de la aplicación
+// Configuracion de la aplicacion
 define('APP_NAME', 'Patitas Felices');
 define('APP_URL', getenv('RAILWAY_PUBLIC_DOMAIN') ? 'https://' . getenv('RAILWAY_PUBLIC_DOMAIN') : 'http://localhost/refugio');
 
@@ -50,7 +50,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'OPTIONS') {
 }
 
 /**
- * Conexión a la base de datos usando PDO
+ * Conexion a la base de datos usando PDO
  */
 function getDBConnection() {
     try {
@@ -67,7 +67,7 @@ function getDBConnection() {
         http_response_code(500);
         echo json_encode([
             'success' => false,
-            'message' => 'Error de conexión a la base de datos',
+            'message' => 'Error de conexion a la base de datos',
             'error' => $e->getMessage()
         ]);
         exit();
@@ -75,7 +75,7 @@ function getDBConnection() {
 }
 
 /**
- * Función para enviar respuestas JSON
+ * Funcion para enviar respuestas JSON
  */
 function jsonResponse($data, $statusCode = 200) {
     http_response_code($statusCode);
@@ -84,7 +84,7 @@ function jsonResponse($data, $statusCode = 200) {
 }
 
 /**
- * Función para obtener datos del cuerpo de la petición
+ * Funcion para obtener datos del cuerpo de la peticion
  */
 function getRequestData() {
     $contentType = isset($_SERVER["CONTENT_TYPE"]) ? trim($_SERVER["CONTENT_TYPE"]) : '';
@@ -98,7 +98,7 @@ function getRequestData() {
 }
 
 /**
- * Función para sanitizar entrada
+ * Funcion para sanitizar entrada
  */
 function sanitize($data) {
     if (is_array($data)) {
@@ -107,4 +107,3 @@ function sanitize($data) {
     return htmlspecialchars(strip_tags(trim($data)), ENT_QUOTES, 'UTF-8');
 }
 ?>
-
